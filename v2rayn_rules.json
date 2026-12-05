@@ -1,0 +1,82 @@
+[
+  {
+    "remarks": "阻断 QUIC",
+    "outboundTag": "block",
+    "port": "443",
+    "network": "udp",
+    "enabled": true
+  },
+  {
+    "remarks": "广告拦截",
+    "outboundTag": "block",
+    "domain": [
+      "geosite:category-ads-all"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "局域网与私有地址直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:private"
+    ],
+    "ip": [
+      "geoip:private"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "常见下载协议直连",
+    "outboundTag": "direct",
+    "protocol": [
+      "bittorrent"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "AI 与海外核心服务代理",
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:openai",
+      "geosite:anthropic",
+      "geosite:google",
+      "geosite:github",
+      "geosite:telegram"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "苹果与微软国内服务直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:apple-cn",
+      "geosite:microsoft@cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "国内常见域名直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "国内 IP 与公共 DNS 直连",
+    "outboundTag": "direct",
+    "ip": [
+      "geoip:cn",
+      "223.5.5.5",
+      "223.6.6.6",
+      "119.29.29.29"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "兜底代理（未命中规则全部走代理）",
+    "outboundTag": "proxy",
+    "port": "0-65535",
+    "enabled": true
+  }
+]
